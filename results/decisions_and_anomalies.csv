@@ -1,0 +1,5 @@
+policies,requests_users_objects,withdrawn,differences,requests_attributes,attribute_differences,attribute_differences_not_due_to_exclusion,requests_all_elements_without_exclusion,differences_without_exclusion,redundancies,conflicts,effective,false_positives,false_negatives,removed_rules,removals_changing_a_decision
+Law firm,550,19,0,700,0,0,1250,0,0,6,6,0,0,0,0
+Medical (8),448,11,0,384,5,0,832,0,0,13,13,0,0,0,0
+Patterns,5776,11,0,9120,0,0,14896,0,10,11,11,0,0,8,0
+Generated (1000),97720,9199,0,113796,1080,0,211516,0,5846,7759,7446,0,0,2192,0

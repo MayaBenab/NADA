@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {"name": "Operation", "type": "PC"},
+    {"name": "Safety", "type": "PC"},
+    {"name": "Pilot", "type": "UA"},
+    {"name": "Trainee", "type": "UA"},
+    {"name": "Bob", "type": "U"},
+    {"name": "Alice", "type": "U"},
+    {"name": "Fleet", "type": "OA"},
+    {"name": "Quadrotor", "type": "OA"},
+    {"name": "Fixed_Wing", "type": "OA"},
+    {"name": "Emergency", "type": "OA"},
+    {"name": "d1", "type": "O"},
+    {"name": "d2", "type": "O"},
+    {"name": "d3", "type": "O"}
+  ],
+  "assignments": [
+    {"source": "Bob", "target": "Pilot"},
+    {"source": "Alice", "target": "Trainee"},
+    {"source": "Pilot", "target": "Operation"},
+    {"source": "Trainee", "target": "Operation"},
+    {"source": "d1", "target": "Quadrotor"},
+    {"source": "d3", "target": "Quadrotor"},
+    {"source": "d2", "target": "Fixed_Wing"},
+    {"source": "d3", "target": "Emergency"},
+    {"source": "Quadrotor", "target": "Fleet"},
+    {"source": "Fixed_Wing", "target": "Fleet"},
+    {"source": "Fleet", "target": "Operation"},
+    {"source": "Emergency", "target": "Safety"}
+  ],
+  "associations": [
+    {"name": "a1", "source": "Pilot", "operations": ["arm", "manual_control"], "target": "Fleet"},
+    {"name": "a2", "source": "Trainee", "operations": ["manual_control"], "target": "Fleet"},
+    {"name": "a3", "source": "Pilot", "operations": ["arm", "manual_control"], "target": "Emergency"},
+    {"name": "a4", "source": "Pilot", "operations": ["arm"], "target": "Fleet"},
+    {"name": "a5", "source": "Pilot", "operations": ["arm"], "target": "d3"}
+  ],
+  "prohibitions": [
+    {"name": "p1", "subject": "Trainee", "ops": ["manual_control"], "intersection": false, "containers": {"Fixed_Wing": false}},
+    {"name": "p2", "subject": "Pilot", "ops": ["arm"], "intersection": true, "containers": {"Quadrotor": false, "Emergency": true}},
+    {"name": "p3", "subject": "Pilot", "ops": ["manual_control"], "intersection": false, "containers": {"Fixed_Wing": false, "Emergency": false}},
+    {"name": "p4", "subject": "Alice", "ops": ["manual_control"], "intersection": false, "containers": {"d2": false}}
+  ]
+}

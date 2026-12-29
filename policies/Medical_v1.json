@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {"name": "MaximumCarePatients", "type": "OA"},
+    {"name": "LicensedPracticalNurse", "type": "UA"},
+    {"name": "ModerateCarePatients", "type": "OA"},
+    {"name": "ClassificationPolicyClass", "type": "PC"},
+    {"name": "RegisteredNurse", "type": "UA"},
+    {"name": "Doctor", "type": "UA"},
+    {"name": "CertifiedNurseAssistant", "type": "UA"},
+    {"name": "Patient3", "type": "OA"},
+    {"name": "Patient2", "type": "OA"},
+    {"name": "Patient1", "type": "OA"},
+    {"name": "u_LicensedPracticalNurse", "type": "U"},
+    {"name": "u_RegisteredNurse", "type": "U"},
+    {"name": "u_Doctor", "type": "U"},
+    {"name": "u_CertifiedNurseAssistant", "type": "U"}
+  ],
+  "assignments": [
+    {"source": "Patient3", "target": "MaximumCarePatients"},
+    {"source": "RegisteredNurse", "target": "ClassificationPolicyClass"},
+    {"source": "ModerateCarePatients", "target": "ClassificationPolicyClass"},
+    {"source": "LicensedPracticalNurse", "target": "ClassificationPolicyClass"},
+    {"source": "Doctor", "target": "ClassificationPolicyClass"},
+    {"source": "Patient1", "target": "MaximumCarePatients"},
+    {"source": "Patient3", "target": "ModerateCarePatients"},
+    {"source": "MaximumCarePatients", "target": "ClassificationPolicyClass"},
+    {"source": "Patient2", "target": "ModerateCarePatients"},
+    {"source": "CertifiedNurseAssistant", "target": "ClassificationPolicyClass"},
+    {"source": "u_LicensedPracticalNurse", "target": "LicensedPracticalNurse"},
+    {"source": "u_RegisteredNurse", "target": "RegisteredNurse"},
+    {"source": "u_Doctor", "target": "Doctor"},
+    {"source": "u_CertifiedNurseAssistant", "target": "CertifiedNurseAssistant"}
+  ],
+  "associations": [
+    {"source": "RegisteredNurse", "target": "MaximumCarePatients", "operations": ["access"]},
+    {"source": "Doctor", "target": "ModerateCarePatients", "operations": ["access", "write"]},
+    {"source": "LicensedPracticalNurse", "target": "ModerateCarePatients", "operations": ["access"]},
+    {"source": "CertifiedNurseAssistant", "target": "ModerateCarePatients", "operations": ["access"]},
+    {"source": "RegisteredNurse", "target": "ModerateCarePatients", "operations": ["access"]},
+    {"source": "LicensedPracticalNurse", "target": "MaximumCarePatients", "operations": ["access"]},
+    {"source": "CertifiedNurseAssistant", "target": "MaximumCarePatients", "operations": ["access"]},
+    {"source": "Doctor", "target": "MaximumCarePatients", "operations": ["access", "write"]}
+  ],
+  "prohibitions": [
+    {"name": "prohibition1", "subject": "RegisteredNurse", "ops": ["access"], "intersection": false, "containers": {"MaximumCarePatients": false}}
+  ]
+}
